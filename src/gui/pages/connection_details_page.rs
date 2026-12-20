@@ -5,7 +5,7 @@ use crate::gui::components::button::button_hide;
 use crate::gui::styles::container::ContainerType;
 use crate::gui::styles::rule::RuleType;
 use crate::gui::styles::scrollbar::ScrollbarType;
-use crate::gui::styles::style_constants::{FONT_SIZE_TITLE, TOOLTIP_DELAY};
+use crate::gui::styles::style_constants::{FONT_SIZE_FOOTER, FONT_SIZE_TITLE, TOOLTIP_DELAY};
 use crate::gui::styles::text::TextType;
 use crate::gui::styles::types::gradient_type::GradientType;
 use crate::gui::types::message::Message;
@@ -15,16 +15,14 @@ use crate::networking::manage_packets::{
     get_address_to_lookup, get_traffic_type, is_local_connection, is_my_address,
 };
 use crate::networking::types::address_port_pair::AddressPortPair;
-use crate::networking::types::arp_type::ArpType;
 use crate::networking::types::bogon::is_bogon;
-use crate::networking::types::data_representation::DataRepr;
 use crate::networking::types::host::Host;
-use crate::networking::types::icmp_type::IcmpType;
 use crate::networking::types::info_address_port_pair::InfoAddressPortPair;
+use crate::networking::types::latency::LatencyStatus;
 use crate::networking::types::traffic_direction::TrafficDirection;
+use crate::networking::types::traffic_type::TrafficType;
 use crate::translations::translations::{
-    address_translation, incoming_translation, outgoing_translation, packets_translation,
-    protocol_translation,
+    address_translation, incoming_translation, outgoing_translation, protocol_translation,
 };
 use crate::translations::translations_2::{
     connection_details_translation, destination_translation, fqdn_translation,
@@ -35,15 +33,18 @@ use crate::translations::translations_3::{
     copy_translation, messages_translation, service_translation,
 };
 use crate::translations::translations_5::program_translation;
-use crate::utils::formatted_strings::{get_formatted_timestamp, get_socket_address};
+use crate::translations::translations_6::{ipfix_exporter_translation, latency_translation};
+use crate::utils::formatted_strings::{
+    get_formatted_timestamp, get_socket_address, mac_from_dec_to_hex, pretty_print_message_types,
+};
 use crate::utils::types::icon::Icon;
-use crate::{Language, Protocol, Sniffer, StyleType};
+use crate::{Language, Sniffer, StyleType};
 use iced::alignment::Vertical;
 use iced::widget::scrollable::Direction;
 use iced::widget::tooltip::Position;
 use iced::widget::{Column, Container, Row, Space, Text, Tooltip};
 use iced::widget::{Scrollable, button};
-use iced::{Alignment, Length, Padding};
+use iced::{Alignment, Element, Length, Padding};
 
 pub fn connection_details_page(
     sniffer: &Sniffer,
@@ -58,7 +59,6 @@ fn page_content<'a>(sniffer: &Sniffer, key: &AddressPortPair) -> Container<'a, M
         color_gradient,
         ..
     } = sniffer.conf.settings;
-    let data_repr = sniffer.conf.data_repr;
 
     let info_traffic = &sniffer.info_traffic;
     let default_val = InfoAddressPortPair::default();
@@ -91,7 +91,7 @@ fn page_content<'a>(sniffer: &Sniffer, key: &AddressPortPair) -> Container<'a, M
         let host_info = host_info_option.unwrap_or_default();
         let flag = get_flag_tooltip(host.country, &host_info, language, false, 1.0);
         let computer = get_local_tooltip(sniffer, &address_to_lookup, key);
-        if address_to_lookup.eq(&key.source) {
+        if address_to_lookup.eq(&key.src_ip) {
             source_caption = source_caption.push(flag);
             dest_caption = dest_caption.push(computer);
         } else {
@@ -102,28 +102,28 @@ fn page_content<'a>(sniffer: &Sniffer, key: &AddressPortPair) -> Container<'a, M
 
     let mut source_col = get_src_or_dest_col(
         source_caption,
-        &key.source,
-        key.sport,
-        val.mac_address1.as_ref(),
+        &key.src_ip,
+        key.src_port,
+        val.src_mac,
         language,
         &sniffer.timing_events,
     );
     let mut dest_col = get_src_or_dest_col(
         dest_caption,
-        &key.dest,
-        key.dport,
-        val.mac_address2.as_ref(),
+        &key.dst_ip,
+        key.dst_port,
+        val.dst_mac,
         language,
         &sniffer.timing_events,
     );
 
-    if address_to_lookup.eq(&key.source) {
+    if address_to_lookup.eq(&key.src_ip) {
         source_col = source_col.push(host_info_col);
     } else {
         dest_col = dest_col.push(host_info_col);
     }
 
-    let col_info = col_info(key, val, data_repr, language);
+    let col_info = col_info(sniffer, key, val, address_to_lookup);
 
     let content = assemble_widgets(col_info, source_col, dest_col);
 
@@ -159,14 +159,21 @@ fn page_header<'a>(
     .class(ContainerType::Gradient(color_gradient))
 }
 
+#[allow(clippy::too_many_lines)]
 fn col_info<'a>(
+    sniffer: &Sniffer,
     key: &AddressPortPair,
     val: &InfoAddressPortPair,
-    data_repr: DataRepr,
-    language: Language,
+    latency_target: IpAddr,
 ) -> Column<'a, Message, StyleType> {
-    let is_icmp = key.protocol.eq(&Protocol::ICMP);
-    let is_arp = key.protocol.eq(&Protocol::ARP);
+    let Settings { language, .. } = sniffer.conf.settings;
+    let data_repr = sniffer.conf.data_repr;
+    let is_unicast = get_traffic_type(
+        &latency_target,
+        sniffer.capture_source.get_addresses(),
+        val.traffic_direction,
+    ) == TrafficType::Unicast;
+    let measure_latency = sniffer.capture_source.supports_latency() && is_unicast;
 
     let mut ret_val = Column::new()
         .spacing(10)
@@ -183,22 +190,39 @@ fn col_info<'a>(
                     get_formatted_timestamp(val.initial_timestamp),
                     get_formatted_timestamp(val.final_timestamp)
                 ))),
-        )
-        .push(TextType::highlighted_subtitle_with_desc(
-            protocol_translation(language),
-            &key.protocol.to_string(),
-        ));
+        );
 
-    if !is_icmp && !is_arp {
-        ret_val = ret_val
-            .push(TextType::highlighted_subtitle_with_desc(
-                service_translation(language),
-                &val.service.to_string(),
-            ))
-            .push(TextType::highlighted_subtitle_with_desc(
+    // only IPFIX flows are reported by an exporter
+    if let Some(exporter) = key.exporter {
+        ret_val = ret_val.push(TextType::highlighted_subtitle_with_desc(
+            ipfix_exporter_translation(language),
+            &exporter.to_string(),
+        ));
+    }
+
+    if let Some(vlan_id) = val.vlan_id {
+        ret_val = ret_val.push(TextType::highlighted_subtitle_with_desc(
+            "VLAN ID",
+            &vlan_id.to_string(),
+        ));
+    }
+
+    ret_val = ret_val.push(TextType::highlighted_subtitle_with_desc(
+        protocol_translation(language),
+        &key.protocol.to_string(),
+    ));
+
+    if !key.protocol.is_portless() {
+        ret_val = ret_val.push(TextType::highlighted_subtitle_with_desc(
+            service_translation(language),
+            &val.service.to_string(),
+        ));
+        if sniffer.program_lookup.is_some() {
+            ret_val = ret_val.push(TextType::highlighted_subtitle_with_desc(
                 program_translation(language),
                 &val.program.to_string(),
             ));
+        }
     }
 
     ret_val = ret_val.push(TextType::highlighted_subtitle_with_desc(
@@ -211,16 +235,23 @@ fn col_info<'a>(
                 incoming_translation(language).to_lowercase()
             }
         ),
-        &(data_repr.formatted_string(val.transmitted_data(data_repr))
-            + if data_repr == DataRepr::Packets {
-                format!(" {}", packets_translation(language))
-            } else {
-                String::new()
-            }
-            .as_ref()),
+        &data_repr.formatted_string(val.transmitted_data(data_repr)),
     ));
 
-    if is_icmp || is_arp {
+    if measure_latency {
+        let latency_status = sniffer.latency_statuses.get(&latency_target);
+        let hourglass = Icon::get_hourglass(sniffer.dots_pulse.0.len());
+        ret_val = ret_val.push(latency_row(
+            language,
+            latency_target,
+            latency_status,
+            hourglass,
+        ));
+    }
+
+    let messages = pretty_print_message_types(&val.message_types);
+
+    if !messages.is_empty() {
         ret_val = ret_val.push(
             Column::new()
                 .push(
@@ -230,11 +261,7 @@ fn col_info<'a>(
                 .push(Scrollable::with_direction(
                     Column::new()
                         .padding(Padding::ZERO.right(10).bottom(10))
-                        .push(Text::new(if is_icmp {
-                            IcmpType::pretty_print_types(&val.icmp_types)
-                        } else {
-                            ArpType::pretty_print_types(&val.arp_types)
-                        })),
+                        .push(Text::new(messages)),
                     Direction::Both {
                         vertical: ScrollbarType::properties(),
                         horizontal: ScrollbarType::properties(),
@@ -246,6 +273,47 @@ fn col_info<'a>(
     ret_val = ret_val.push(Space::new().height(Length::Fill));
 
     ret_val
+}
+
+fn latency_row<'a>(
+    language: Language,
+    latency_target: IpAddr,
+    latency_status: Option<&LatencyStatus>,
+    hourglass: Text<'a, StyleType>,
+) -> Column<'a, Message, StyleType> {
+    let measuring = latency_status.is_some_and(|s| matches!(s, LatencyStatus::Measuring));
+
+    let value: Element<'a, Message, StyleType> = match latency_status {
+        Some(LatencyStatus::Failed(error)) => Row::new()
+            .push(Text::new("   "))
+            .push(get_error_tooltip(error))
+            .into(),
+        Some(LatencyStatus::Measuring) => Text::new("   ...").into(),
+        Some(LatencyStatus::Measured(latency)) => {
+            Text::new(format!("   {} ms", latency.as_millis())).into()
+        }
+        None => Text::new("   -").into(),
+    };
+
+    Column::new()
+        .push(Text::new(format!("{}:", latency_translation(language))).class(TextType::Subtitle))
+        .push(
+            Row::new()
+                .align_y(Alignment::Center)
+                .spacing(10)
+                .push(value)
+                .push(get_button_ping(latency_target, measuring, hourglass)),
+        )
+}
+
+fn get_error_tooltip<'a>(error: &str) -> Tooltip<'a, Message, StyleType> {
+    Tooltip::new(
+        Icon::Error.to_text(),
+        Text::new(error.to_string()).size(FONT_SIZE_FOOTER),
+        Position::FollowCursor,
+    )
+    .class(ContainerType::Tooltip)
+    .delay(TOOLTIP_DELAY)
 }
 
 fn get_host_info_col<'a>(
@@ -280,10 +348,10 @@ fn get_local_tooltip<'a>(
 ) -> Tooltip<'a, Message, StyleType> {
     let Settings { language, .. } = sniffer.conf.settings;
 
-    let local_address = if address_to_lookup.eq(&key.source) {
-        &key.dest
+    let local_address = if address_to_lookup.eq(&key.src_ip) {
+        &key.dst_ip
     } else {
-        &key.source
+        &key.src_ip
     };
     let my_interface_addresses = sniffer.capture_source.get_addresses();
     get_computer_tooltip(
@@ -291,10 +359,10 @@ fn get_local_tooltip<'a>(
         is_local_connection(local_address, my_interface_addresses),
         is_bogon(local_address),
         get_traffic_type(
-            if address_to_lookup.eq(&key.source) {
-                &key.dest
+            if address_to_lookup.eq(&key.src_ip) {
+                &key.dst_ip
             } else {
-                &key.source
+                &key.src_ip
             },
             my_interface_addresses,
             TrafficDirection::Outgoing,
@@ -307,7 +375,7 @@ fn get_src_or_dest_col<'a>(
     caption: Row<'a, Message, StyleType>,
     ip: &IpAddr,
     port: Option<u16>,
-    mac: Option<&String>,
+    mac: Option<[u8; 6]>,
     language: Language,
     timing_events: &TimingEvents,
 ) -> Column<'a, Message, StyleType> {
@@ -316,8 +384,6 @@ fn get_src_or_dest_col<'a>(
     } else {
         address_translation(language)
     };
-
-    let mac_str = if let Some(val) = mac { val } else { "-" };
 
     Column::new()
         .spacing(4)
@@ -337,10 +403,10 @@ fn get_src_or_dest_col<'a>(
                 ))
                 .push(get_button_copy(language, ip, timing_events)),
         )
-        .push(TextType::highlighted_subtitle_with_desc(
-            mac_address_translation(language),
-            mac_str,
-        ))
+        .push(mac.map(|m| {
+            let mac_str = mac_from_dec_to_hex(m);
+            TextType::highlighted_subtitle_with_desc(mac_address_translation(language), &mac_str)
+        }))
 }
 
 fn assemble_widgets<'a>(
@@ -393,7 +459,37 @@ fn get_button_copy<'a>(
 
     Tooltip::new(
         content,
-        Text::new(format!("{} (IP)", copy_translation(language))),
+        Text::new(format!("{} (IP)", copy_translation(language))).size(FONT_SIZE_FOOTER),
+        Position::Right,
+    )
+    .gap(5)
+    .class(ContainerType::Tooltip)
+    .delay(TOOLTIP_DELAY)
+}
+
+fn get_button_ping(
+    ip: IpAddr,
+    measuring: bool,
+    hourglass: Text<StyleType>,
+) -> Tooltip<Message, StyleType> {
+    let icon = if measuring {
+        hourglass.size(14)
+    } else {
+        Icon::Ping.to_text().size(16)
+    };
+
+    let mut button = button(icon.align_x(Alignment::Center).align_y(Alignment::Center))
+        .padding(0)
+        .height(25)
+        .width(25);
+
+    if !measuring {
+        button = button.on_press(Message::MeasureLatency(ip));
+    }
+
+    Tooltip::new(
+        button,
+        Text::new("Ping").size(FONT_SIZE_FOOTER),
         Position::Right,
     )
     .gap(5)

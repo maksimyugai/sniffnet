@@ -1,8 +1,13 @@
 use std::cmp::min;
+use std::collections::HashMap;
+use std::fmt::{Display, Write};
 use std::net::IpAddr;
 
+use crate::translations::translations_3::link_type_translation;
+use crate::translations::types::language::Language;
 use crate::utils::types::timestamp::Timestamp;
-use chrono::{Local, TimeZone};
+use jiff::tz::TimeZone;
+use sniffnet_packet_parser::LinkType;
 
 /// Application version number (to be displayed in gui footer)
 pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -20,6 +25,7 @@ pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 //     }
 // }
 
+#[allow(clippy::print_stdout)]
 pub fn print_cli_welcome_message() {
     let ver = APP_VERSION;
     print!(
@@ -105,9 +111,10 @@ pub fn get_formatted_num_seconds(num_seconds: u128) -> String {
 pub fn get_formatted_timestamp(t: Timestamp) -> String {
     let date_opt = t
         .to_usecs()
-        .and_then(|usecs| Local.timestamp_micros(usecs).latest());
+        .and_then(|usecs| jiff::Timestamp::from_microsecond(usecs).ok())
+        .map(|ts| TimeZone::system().to_datetime(ts));
     if let Some(date) = date_opt {
-        date.format("%Y/%m/%d %H:%M:%S").to_string()
+        date.strftime("%Y/%m/%d %H:%M:%S").to_string()
     } else {
         "?".to_string()
     }
@@ -155,6 +162,42 @@ pub fn clip_text(text: &str, max_chars: usize) -> String {
     [slice.trim(), suspensions].concat()
 }
 
+/// Converts a MAC address in its hexadecimal form
+pub fn mac_from_dec_to_hex(mac_dec: [u8; 6]) -> String {
+    let mut mac_hex = String::with_capacity(17);
+    for n in &mac_dec {
+        let _ = write!(mac_hex, "{n:02x}:");
+    }
+    mac_hex.pop();
+    mac_hex
+}
+
+/// Used to print ICMP, IGMP, and ARP message types
+pub fn pretty_print_message_types<T: Display>(map: &HashMap<T, usize>) -> String {
+    let mut ret_val = String::new();
+
+    let mut vec: Vec<(&T, &usize)> = map.iter().collect();
+    vec.sort_by(|(_, a), (_, b)| b.cmp(a));
+
+    for (msg_type, n) in vec {
+        let _ = writeln!(ret_val, "   {msg_type} ({n})");
+    }
+    ret_val
+}
+
+/// Pretty print the link type with its description
+pub fn full_print_link_type(link_type: Option<LinkType>, language: Language) -> String {
+    let Some(link_type) = link_type else {
+        return format!("{}: -", link_type_translation(language));
+    };
+
+    format!(
+        "{}: {}",
+        link_type_translation(language),
+        link_type.description()
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -188,6 +231,31 @@ mod tests {
         assert_eq!(
             get_formatted_num_seconds(u128::MAX),
             "94522879700260684295381835397713392:04:15"
+        );
+    }
+
+    #[test]
+    fn test_get_formatted_timestamp() {
+        // 2023/11/14 22:13:20 UTC: the rendered day is 14 or 15 depending on the system time zone
+        let formatted = get_formatted_timestamp(Timestamp::new(1_700_000_000, 123_456));
+        assert!(formatted.starts_with("2023/11/1"), "{formatted}");
+        assert!(
+            formatted.chars().enumerate().all(|(i, c)| match i {
+                4 | 7 => c == '/',
+                10 => c == ' ',
+                13 | 16 => c == ':',
+                _ => c.is_ascii_digit(),
+            }) && formatted.len() == 19,
+            "{formatted}"
+        );
+
+        // microseconds overflow
+        assert_eq!(get_formatted_timestamp(Timestamp::new(i64::MAX, 0)), "?");
+        assert_eq!(get_formatted_timestamp(Timestamp::new(i64::MIN, 0)), "?");
+        // out of the range of dates that can be represented
+        assert_eq!(
+            get_formatted_timestamp(Timestamp::new(1_800_000_000_000, 0)),
+            "?"
         );
     }
 
@@ -256,5 +324,13 @@ mod tests {
             clip_text("        protocol90 23456          ", 26),
             "protocol90 23456"
         );
+    }
+
+    #[test]
+    fn test_mac_from_dec_to_hex() {
+        let result = mac_from_dec_to_hex([255, 255, 10, 177, 9, 15]);
+        assert_eq!(result, "ff:ff:0a:b1:09:0f".to_string());
+        let result = mac_from_dec_to_hex([0, 0, 0, 0, 0, 0]);
+        assert_eq!(result, "00:00:00:00:00:00".to_string());
     }
 }

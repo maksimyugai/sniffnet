@@ -1,16 +1,16 @@
 [package]
 name = "sniffnet"
-version = "1.5.0"
-authors = ["Giuliano Bellini <gyulyvgc99@gmail.com>"]
-edition = "2024"
+version = "1.6.0"
 description = "Application to comfortably monitor your network traffic"
 readme = "README.md"
-homepage = "https://sniffnet.app"
-repository = "https://github.com/GyulyVGC/sniffnet"
-documentation = "https://github.com/GyulyVGC/sniffnet/wiki"
-license = "MIT OR Apache-2.0"
+documentation = "https://sniffnet.app/wiki/"
 keywords = ["filter", "network", "packet", "sniffer", "gui"]
 categories = ["visualization", "gui", "network-programming"]
+authors.workspace = true
+edition.workspace = true
+homepage.workspace = true
+repository.workspace = true
+license.workspace = true
 include = [
     "/src/**/*.rs",
     "/LICENSE-MIT",
@@ -23,7 +23,8 @@ include = [
     "/resources/logos/raw/icon.png",
     "/resources/packaging/windows/graphics/sniffnet.ico",
     "/resources/sounds/*.mp3",
-    "/services.txt",
+    "/resources/services/categories.txt",
+    "/resources/services/services.txt",
     "/build.rs",
 ]
 
@@ -37,34 +38,44 @@ codegen-units = 1
 
 #═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
+[lints]
+workspace = true
+
+#═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
 [dependencies]
+
+sniffnet-packet-parser = { path = "lib/sniffnet-packet-parser", version = "0.2.1" }
+
+pcap.workspace = true
+
 async-channel = "2.5.0"
-chrono = "0.4.44"
-clap = { version = "4.6.1", features = ["derive"] }
+clap = { version = "4.6.7", features = ["derive"] }
 confy = "2.0.0"
 ctrlc = { version = "3.5.2", features = ["termination"] }
-dns-lookup = "3.0.1"
-etherparse = "0.20.1"
+dns-lookup = "4.0.2"
 iced = { version = "0.14.0", features = ["tokio", "svg", "advanced", "lazy", "image"] }
-ipnet = "2.12.0"
-listeners = "0.5.1"
-maxminddb = "0.28.1"
-pcap = "2.4.0"
-phf = "0.13.1"
-phf_shared = "0.13.1"
+ipnet = "2.12.2"
+jiff = "0.2.43"
+listeners = "0.6.1"
+maxminddb = "0.33.0"
+nom = "8.0.0"
+phf = "0.14.0"
+phf_shared = "0.14.0"
 picon = "0.1.0"
 plotters = { version = "0.3.7", default-features = false, features = ["area_series", "line_series"] }
 plotters-iced2 = "0.14.0"
-prefix-trie = { version = "0.8.3", features = ["ipnet"] }
-reqwest = { version = "0.13.3", features = ["json"] }
-rfd = "0.17.2"
-rodio = { version = "0.22.2", default-features = false, features = ["mp3", "playback"] }
+prefix-trie = { version = "0.10.2", features = ["ipnet"] }
+reqwest = { version = "0.13.5", features = ["json"] }
+rfd = "0.18.0"
+rodio = { version = "0.23.0", default-features = false, features = ["mp3", "playback"] }
 semver = "1.0.28"
-serde = { version = "1.0.228", features = ["derive"] }
-serde_json = { version = "1.0.149", features = ["preserve_order"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
 splines = "5.0.0"
-tokio = { version = "1.52.1", features = ["macros", "fs"] }
-toml = "1.1.2"
+surge-ping = "0.9.1"
+tokio = { version = "1.54.1", features = ["macros", "fs"] }
+toml = "1.2.1"
 
 [target.'cfg(windows)'.dependencies]
 gag = "1.0.0"
@@ -72,19 +83,22 @@ gag = "1.0.0"
 #───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 [dev-dependencies]
-rstest = "0.26.1"
+rstest = "0.28.0"
 serde_test = "1.0.177"
-serial_test = { version = "3.4.0", default-features = false }
+serial_test = { version = "4.0.1", default-features = false }
 
 #───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 [build-dependencies]
-phf_codegen = "0.13.1"
-phf_shared = "0.13.1"
-rustrict = { version = "0.7.38", default-features = false, features = ["censor"] }
+
+sniffnet-packet-parser = { path = "lib/sniffnet-packet-parser", version = "0.2.1", default-features = false }
+
+phf_codegen = "0.14.0"
+phf_shared = "0.14.0"
+rustrict = { version = "0.7.39", default-features = false, features = ["censor"] }
 
 [target."cfg(windows)".build-dependencies]
-winres = "0.1.12"
+winresource = "0.1.34"
 
 #═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
@@ -158,3 +172,46 @@ fontconfig = "*"
 
 [package.metadata.wix]
 include = [".\\resources\\packaging\\windows\\setup.wxs"]
+
+#═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+[workspace]
+members = [".", "lib/sniffnet-packet-parser"]
+default-members = [".", "lib/sniffnet-packet-parser"]
+
+#───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+[workspace.package]
+authors = ["Giuliano Bellini <gyulyvgc99@gmail.com>"]
+edition = "2024"
+homepage = "https://sniffnet.app"
+repository = "https://github.com/GyulyVGC/sniffnet"
+license = "MIT OR Apache-2.0"
+
+#───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+[workspace.dependencies]
+etherparse = "0.21.0"
+pcap = "2.5.0"
+
+#───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+unreachable = "warn"
+dbg_macro = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+
+[workspace.lints.cargo]
+default = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+manual_readme = "allow" # cargo package makes inferred readmes explicit

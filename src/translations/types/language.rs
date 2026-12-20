@@ -6,8 +6,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::StyleType;
 use crate::countries::flags_pictures::{
-    CN, CZ, DE, ES, FI, FR, GB, GR, ICONS_SIZE_BIG, ID, IT, JP, KR, NL, PL, PT, RO, RU, SE, TR, TW,
-    UA, UZ, VN,
+    AL, CN, CZ, DE, ES, FI, FR, GB, GR, HU, ICONS_SIZE_BIG, ID, IT, JP, KR, LK, NL, PL, PT, RO, RU,
+    SE, TR, TW, UA, UZ, VN,
 };
 
 /// This enum defines the available languages.
@@ -47,6 +47,8 @@ pub enum Language {
     EL,
     // /// Persian
     // FA,
+    /// Albanian
+    SQ,
     /// Swedish
     SV,
     /// Finnish
@@ -63,10 +65,16 @@ pub enum Language {
     NL,
     /// Czech
     CS,
+    /// Hungarian
+    HU,
+    /// Sinhala
+    SI,
+    // /// Arabic
+    // AR,
 }
 
 impl Language {
-    pub const ALL: [Language; 23] = [
+    pub const ALL: [Language; 26] = [
         Language::EN,
         Language::CS,
         Language::DE,
@@ -74,6 +82,7 @@ impl Language {
         Language::ES,
         Language::FI,
         Language::FR,
+        Language::HU,
         Language::ID,
         Language::IT,
         Language::JA,
@@ -83,6 +92,8 @@ impl Language {
         Language::PT,
         Language::RO,
         Language::RU,
+        Language::SI,
+        Language::SQ,
         Language::SV,
         Language::TR,
         Language::UK,
@@ -110,6 +121,7 @@ impl Language {
             Language::UK => UA,
             Language::EL => GR,
             // Language::FA => IR,
+            Language::SQ => AL,
             Language::SV => SE,
             Language::FI => FI,
             Language::JA => JP,
@@ -118,6 +130,9 @@ impl Language {
             Language::ID => ID,
             Language::NL => NL,
             Language::CS => CZ,
+            Language::HU => HU,
+            Language::SI => LK,
+            // Language::AR => SA,
         })))
         .width(ICONS_SIZE_BIG)
     }
@@ -127,18 +142,21 @@ impl Language {
             self,
             Language::EN
                 | Language::IT
-                | Language::JA
-                | Language::RO
-                | Language::TR
                 | Language::ZH
                 | Language::ZH_TW
-                | Language::DE
-                | Language::UK
                 | Language::FR
-                | Language::ID
+                | Language::RU
+                | Language::SQ
+                | Language::VI
                 | Language::ES
-                | Language::SV
-                | Language::EL
+                | Language::ID
+                | Language::UZ
+                | Language::PL
+                | Language::SI
+                | Language::KO
+                | Language::HU
+                | Language::TR
+                | Language::PT
         )
     }
 }
@@ -162,6 +180,7 @@ impl fmt::Display for Language {
             Language::PT => "Português",
             Language::EL => "Ελληνικά",
             // Language::FA => "فارسی",
+            Language::SQ => "Shqip",
             Language::SV => "Svenska",
             Language::FI => "Suomi",
             Language::JA => "日本語",
@@ -170,6 +189,9 @@ impl fmt::Display for Language {
             Language::ID => "Bahasa Indonesia",
             Language::NL => "Nederlands",
             Language::CS => "Čeština",
+            Language::HU => "Magyar",
+            Language::SI => "සිංහල",
+            // Language::AR => "العربية",
         };
         write!(f, "{self:?} - {lang_str}")
     }
