@@ -16,6 +16,7 @@ pub fn general_translation(language: Language) -> &'static str {
         Language::RU => "Общие",
         Language::JA => "一般",
         Language::UZ => "Asosiy",
+        Language::SQ => "Përgjithësi",
         Language::SV => "Allmänt",
         Language::VI => "Tổng quan",
         Language::ZH => "通用",
@@ -27,6 +28,9 @@ pub fn general_translation(language: Language) -> &'static str {
         Language::ID => "Umum",
         Language::NL => "Algemeen",
         Language::EL => "Γενικά",
+        Language::HU => "Általános",
+        Language::SI => "සාමාන්‍ය",
+        // Language::AR => "عام",
         _ => "General",
     }
 }
@@ -47,6 +51,7 @@ pub fn zoom_translation(language: Language) -> &'static str {
         Language::PL => "Powiększenie",
         Language::RU => "Масштаб интерфейса",
         Language::JA => "ズーム",
+        Language::SQ => "Madhësia",
         Language::UZ => "Kattalashtirish",
         Language::VI => "Phóng to",
         Language::ZH => "缩放",
@@ -56,6 +61,9 @@ pub fn zoom_translation(language: Language) -> &'static str {
         Language::UK => "Масштабування",
         Language::ID => "Perbesar",
         Language::EL => "Εστίαση",
+        Language::HU => "Közelítés",
+        Language::SI => "විශාලනය",
+        // Language::AR => "التكبير",
         _ => "Zoom",
     }
 }
@@ -74,6 +82,7 @@ pub fn mmdb_files_translation(language: Language) -> &'static str {
         Language::RO => "Fișiere bază de date",
         Language::JA => "データベース ファイル",
         Language::UZ => "Ma'lumotlar bazasi fayllari",
+        Language::SQ => "Skedarët e databazës",
         Language::SV => "Databasfiler",
         Language::VI => "Tập tin cơ sở dữ liệu",
         Language::ZH => "数据库文件",
@@ -85,6 +94,9 @@ pub fn mmdb_files_translation(language: Language) -> &'static str {
         Language::ID => "Berkas database",
         Language::NL => "Database bestanden",
         Language::EL => "Αρχεία βάσης δεδομένων",
+        Language::HU => "Adatbázis fájlok",
+        Language::SI => "දත්තසමුදා ගොනු",
+        // Language::AR => "ملفات قاعدة البيانات",
         _ => "Database files",
     }
 }
@@ -103,6 +115,7 @@ pub fn params_not_editable_translation(language: Language) -> &'static str {
         Language::RO => "Următorii parametri nu sunt modificabili în timpul analizei",
         Language::JA => "以下のパラメーターは分析中は変更できません",
         Language::UZ => "Tahlil vaqtida quyidagi parametrlarni o'zgartirib bo'lmaydi",
+        Language::SQ => "Këta parametra nuk mund të modifikohen gjatë analizës",
         Language::SV => "Följande parametrar kan inte ändras under analysen",
         Language::VI => "Các tham số sau không thể bị thay đổi khi đang phân tích",
         Language::ZH => "以下参数在分析过程中不能修改",
@@ -116,6 +129,9 @@ pub fn params_not_editable_translation(language: Language) -> &'static str {
         Language::EL => {
             "Οι ακόλουθες παράμετροι δεν μπορούν να τροποποιηθούν κατά τη διάρκεια της ανάλυσης"
         }
+        Language::HU => "A következő paramétereken nem lehet elemzés közben változtatni",
+        Language::SI => "විශ්ලේෂණය අතරතුර පහත පරාමිති සංශෝධනයට නොහැකිය",
+        // Language::AR => "لا يمكن تعديل المعلمات التالية أثناء التحليل",
         _ => "The following parameters can't be modified during the analysis",
     }
 }
@@ -134,6 +150,7 @@ pub fn custom_style_translation(language: Language) -> &'static str {
         Language::RO => "Temă personalizată",
         Language::JA => "カスタム スタイル",
         Language::UZ => "Moslashtirilgan uslub",
+        Language::SQ => "Stili personal",
         Language::SV => "Anpassad stil",
         Language::VI => "Tùy chỉnh chủ đề",
         Language::ZH => "自定义样式",
@@ -144,6 +161,9 @@ pub fn custom_style_translation(language: Language) -> &'static str {
         Language::ID => "Ubah Model",
         Language::NL => "Aangepaste stijl",
         Language::EL => "Προσαρμοσμένο στυλ",
+        Language::HU => "Egyedi stílus",
+        Language::SI => "අභිරුචි ශෛලිය",
+        // Language::AR => "نمط مخصص",
         _ => "Custom style",
     }
 }
@@ -160,6 +180,7 @@ pub fn copy_translation(language: Language) -> &'static str {
         Language::RU => "Скопировать",
         Language::JA => "コピー",
         Language::UZ => "Nusxalash",
+        Language::SQ => "Kopjoj",
         Language::SV => "Kopia",
         Language::VI => "Sao chép",
         Language::ZH => "复制",
@@ -171,6 +192,9 @@ pub fn copy_translation(language: Language) -> &'static str {
         Language::ID => "Salin",
         Language::NL => "Kopiëren",
         Language::EL => "Αντιγραφή",
+        Language::HU => "Másolás",
+        Language::SI => "පිටපතක්",
+        // Language::AR => "نسخ",
         _ => "Copy",
     }
 }
@@ -185,10 +209,12 @@ pub fn port_translation(language: Language) -> &'static str {
         | Language::RO
         | Language::UZ
         | Language::SV
-        | Language::TR => "Port",
+        | Language::TR
+        | Language::ID
+        | Language::HU => "Port",
         // Language::FA => "درگاه",
         Language::ES => "Puerto",
-        Language::IT | Language::PT => "Porta",
+        Language::IT | Language::PT | Language::SQ => "Porta",
         Language::RU => "Порт",
         Language::JA => "ポート",
         Language::VI => "Cổng",
@@ -196,9 +222,10 @@ pub fn port_translation(language: Language) -> &'static str {
         Language::ZH_TW => "連接埠",
         Language::KO => "포트",
         Language::UK => "Порт",
-        Language::ID => "Port",
         Language::NL => "Poort",
         Language::EL => "Θύρα",
+        Language::SI => "තොට",
+        // Language::AR => "المنفذ",
         _ => "Port",
     }
 }
@@ -217,6 +244,7 @@ pub fn port_translation(language: Language) -> &'static str {
 //         Language::RO => "Filtre invalide",
 //         Language::JA => "無効なフィルター",
 //         Language::UZ => "Noto'g'ri filterlar",
+//         Language::SQ => "Filtra të pasaktë",
 //         Language::SV => "Ogiltiga filter",
 //         Language::VI => "Bộ lọc không khả dụng",
 //         Language::ZH => "无效的过滤器",
@@ -227,6 +255,8 @@ pub fn port_translation(language: Language) -> &'static str {
 //         Language::ID => "Filter salah",
 //         Language::NL => "Ongeldige filters",
 //         Language::EL => "Μη έγκυρα φίλτρα",
+//         Language::HU => "Érvénytelen szűrők",
+//         Language::AR => "مرشحات غير صالحة",
 //         _ => "Invalid filters",
 //     }
 // }
@@ -239,11 +269,12 @@ pub fn messages_translation(language: Language) -> &'static str {
         Language::ES => "Mensajes",
         Language::IT => "Messaggi",
         Language::DE => "Nachrichten",
-        Language::PL => "Wiadomości",
+        Language::PL => "Komunikaty",
         Language::RU => "Сообщения",
         Language::RO => "Mesaje",
         Language::JA => "メッセージ",
         Language::UZ => "Xabarlar",
+        Language::SQ => "Mesazhet",
         Language::SV => "Meddelanden",
         Language::VI => "Tin nhắn",
         Language::ZH => "信息",
@@ -255,6 +286,9 @@ pub fn messages_translation(language: Language) -> &'static str {
         Language::ID => "Pesan",
         Language::NL => "Berichten",
         Language::EL => "Μηνύματα",
+        Language::HU => "Üzenetek",
+        Language::SI => "පණිවිඩ",
+        // Language::AR => "الرسائل",
         _ => "Messages",
     }
 }
@@ -268,11 +302,12 @@ pub fn link_type_translation(language: Language) -> &'static str {
         Language::IT => "Tipo di collegamento",
         Language::FR => "Type de connexion",
         Language::DE => "Verbindungsart",
-        Language::PL => "Rodzaj połączenia", // "Typ łącza"?
+        Language::PL => "Typ łącza",
         Language::RU => "Тип соединения",
         Language::RO => "Tipul conexiunii",
         Language::JA => "リンク タイプ",
         Language::UZ => "Havola turi",
+        Language::SQ => "Lloji i lidhjes",
         Language::SV => "Länktyp",
         Language::VI => "Loại liên kết",
         Language::ZH => "链接类型",
@@ -283,6 +318,9 @@ pub fn link_type_translation(language: Language) -> &'static str {
         Language::UK => "Різновид зʼєднання",
         Language::ID => "Tipe koneksi",
         Language::EL => "Τύπος σύνδεσης",
+        Language::HU => "Link típus",
+        Language::SI => "සබැඳි වර්ගය",
+        // Language::AR => "نوع الرابط",
         _ => "Link type",
     }
 }
@@ -309,7 +347,7 @@ pub fn unsupported_link_type_translation(language: Language) -> &'static str {
             "Die Verbindungsart dieses Adapters wird noch nicht von Sniffnet unterstützt..."
         }
         Language::PL => {
-            "Rodzaj połączenia powiązany z tym adapterem nie jest jeszcze obsługiwany przez Sniffnet..."
+            "Typ łącza powiązany z tym adapterem nie jest jeszcze obsługiwany przez Sniffnet..."
         }
         Language::RU => {
             "Тип соединения, связанный с этим адаптером, пока не поддерживается Sniffnet..."
@@ -322,6 +360,9 @@ pub fn unsupported_link_type_translation(language: Language) -> &'static str {
         }
         Language::UZ => {
             "Ushbu adapter bilan bog'langan havola turi hozircha Sniffnet tomonidan qo'llab quvvatlanmaydi..."
+        }
+        Language::SQ => {
+            "Lloji i lidhjes së asociuar me këtë adaptor ende nuk funksionon në Sniffnet..."
         }
         Language::SV => "Länktypen associerad med denna adapter stöds inte av Sniffnet än...",
         Language::VI => "Loại liên kết được gắn với adapter này chưa được Sniffnet hỗ trợ...",
@@ -346,6 +387,11 @@ pub fn unsupported_link_type_translation(language: Language) -> &'static str {
         Language::EL => {
             "Ο τύπος σύνδεσης που σχετίζεται με αυτόν τον προσαρμογέα δεν υποστηρίζεται ακόμη από το Sniffnet..."
         }
+        Language::HU => {
+            "Az ezzel az adapterrel asszociált link típust még nem támogatja a Sniffnet..."
+        }
+        Language::SI => "මෙම අනුහුරුව ආශ්‍රිත සබැඳි වර්ගයට ස්නිෆ්නෙට් තවමත් සහාය නොදක්වයි...",
+        // Language::AR => "نوع الرابط المرتبط بهذا المحوّل غير مدعوم من Sniffnet بعد...",
         _ => "The link type associated with this adapter is not supported by Sniffnet yet...",
     }
 }
@@ -364,6 +410,7 @@ pub fn unsupported_link_type_translation(language: Language) -> &'static str {
 //         Language::RO => "Selectează tema dintr-un fișier",
 //         Language::JA => "ファイルからスタイルを選択してください",
 //         Language::UZ => "Fayldan uslubni tanlang",
+//         Language::SQ => "Përzgjidhni skedarin e stilit",
 //         Language::SV => "Välj stil från en fil",
 //         Language::VI => "Chọn chủ đề từ file của bạn",
 //         Language::ZH => "从文件中选择样式",
@@ -375,6 +422,8 @@ pub fn unsupported_link_type_translation(language: Language) -> &'static str {
 //         Language::ID => "Pilih model / gaya dari berkas",
 //         Language::NL => "Selecteer stijl vanuit een bestand",
 //         Language::EL => "Επιλογή στυλ από αρχείο",
+//         Language::HU => "Stílus kiválasztása fájlból",
+//         Language::AR => "اختيار النمط من ملف",
 //         _ => "Select style from a file",
 //     }
 // }
@@ -393,6 +442,7 @@ pub fn unsupported_link_type_translation(language: Language) -> &'static str {
 //         Language::RO => "Selectează fișier bază de date",
 //         Language::JA => "データベース ファイルを選択してください",
 //         Language::UZ => "Ma'lumotlar bazasi faylini tanlang",
+//         Language::SQ => "Përzgjidhni skedarin e databazës",
 //         Language::SV => "Välj databasfil",
 //         Language::VI => "Chọn tập tin cơ sở dữ liệu",
 //         Language::ZH => "选择数据库文件",
@@ -404,6 +454,8 @@ pub fn unsupported_link_type_translation(language: Language) -> &'static str {
 //         Language::ID => "Pilih berkas database",
 //         Language::NL => "Selecteer database bestand",
 //         Language::EL => "Επιλογή αρχείου βάσης δεδομένων",
+//         Language::HU => "Adatbázis fájl kiválasztása",
+//         Language::AR => "اختيار ملف قاعدة البيانات",
 //         _ => "Select database file",
 //     }
 // }
@@ -422,6 +474,7 @@ pub fn unsupported_link_type_translation(language: Language) -> &'static str {
 //         Language::RO => "Filtrează după host-ul de rețea",
 //         Language::JA => "ネットワーク ホストでフィルター",
 //         Language::UZ => "Tarmoq xosti bo'yicha filtrlash",
+//         Language::SQ => "Filtroj sipas hostit të rrjetit",
 //         Language::SV => "Filtrera efter nätverksvärd",
 //         Language::VI => "Lọc bởi máy chủ mạng",
 //         Language::ZH => "按网络主机筛选",
@@ -433,6 +486,8 @@ pub fn unsupported_link_type_translation(language: Language) -> &'static str {
 //         Language::ID => "Filter berdasarkan jaringan asal",
 //         Language::NL => "Filteren op netwerk host",
 //         Language::EL => "Φίλτρο ανά διακομιστή δικτύου",
+//         Language::HU => "Szűrés hálózati gazda szerint",
+//         Language::AR => "التصفية حسب مضيف الشبكة",
 //         _ => "Filter by network host",
 //     }
 // }
@@ -453,12 +508,16 @@ pub fn service_translation(language: Language) -> &'static str {
         Language::ZH => "服务",
         Language::ZH_TW => "服務",
         Language::KO => "서비스",
+        Language::SQ => "Shërbimi",
         Language::TR => "Servis",
         Language::PT => "Serviço",
         Language::UK => "Сервіс",
         Language::ID => "Layanan",
         Language::NL => "Dienst",
         Language::EL => "Υπηρεσία",
+        Language::HU => "Szolgáltatás",
+        Language::SI => "සේවාව",
+        // Language::AR => "الخدمة",
         _ => "Service",
     }
 }
@@ -476,6 +535,7 @@ pub fn export_capture_translation(language: Language) -> &'static str {
         Language::RO => "Export fișier captură",
         Language::JA => "キャプチャ ファイルをエクスポート",
         Language::UZ => "Cap faylni eksport qilish",
+        Language::SQ => "Arkivoj në skedar",
         Language::SV => "Exportera inspelningsfil",
         Language::VI => "Xuất tập tin đã bắt",
         Language::ZH => "导出捕获文件",
@@ -488,6 +548,9 @@ pub fn export_capture_translation(language: Language) -> &'static str {
         Language::ES => "Exportar archivo de captura",
         Language::NL => "Exporteer capture bestand",
         Language::EL => "Εξαγωγή αρχείου καταγραφής",
+        Language::HU => "Gyűjtött forgalom exportálása fájlba",
+        Language::SI => "ග්‍රහණ ගොනුව නිර්යාත කරන්න",
+        // Language::AR => "تصدير ملف الالتقاط",
         _ => "Export capture file",
     }
 }
@@ -509,6 +572,7 @@ pub fn directory_translation(language: Language) -> &'static str {
         Language::ZH => "目录",
         Language::ZH_TW => "目錄",
         Language::KO => "디렉토리",
+        Language::SQ => "Direktoria",
         Language::TR => "Klasör",
         Language::PT => "Diretório",
         Language::UK => "Тека",
@@ -516,6 +580,9 @@ pub fn directory_translation(language: Language) -> &'static str {
         Language::ES => "Directorio",
         Language::NL => "Map",
         Language::EL => "Κατάλογος",
+        Language::HU => "Mappa",
+        Language::SI => "නාමාවලිය",
+        // Language::AR => "المجلد",
         _ => "Directory",
     }
 }
@@ -528,11 +595,12 @@ pub fn select_dest_directory_translation(language: Language) -> &'static str {
         Language::IT => "Seleziona cartella di destinazione",
         Language::FR => "Sélectionner le répertoire de destination",
         Language::DE => "Zielordner wählen",
-        Language::PL => "Wybierz katalog docelowy", // "Wybierz folder docelowy"?
+        Language::PL => "Wybierz katalog docelowy",
         Language::RU => "Выберите директорию назначения",
         Language::RO => "Selectează directorul destinație",
         Language::JA => "宛先のディレクトリーを選択する",
         Language::UZ => "Manzil katalogni tanlang",
+        Language::SQ => "Përzgjidhni direktorinë e destinuar",
         Language::SV => "Välj målkatalog",
         Language::VI => "Chọn thư mục đích đến",
         Language::ZH => "选择目标目录",
@@ -545,6 +613,9 @@ pub fn select_dest_directory_translation(language: Language) -> &'static str {
         Language::ES => "Selecciona el directorio de destino",
         Language::NL => "Selecteer doelmap",
         Language::EL => "Επιλογή καταλόγου προορισμού",
+        Language::HU => "Cél mappa kiválasztása",
+        Language::SI => "ගමනාන්ත නාමාවලිය තෝරන්න",
+        // Language::AR => "اختيار مجلد الوجهة",
         _ => "Select destination directory",
     }
 }
@@ -562,6 +633,7 @@ pub fn file_name_translation(language: Language) -> &'static str {
         Language::RO => "Nume fișier",
         Language::JA => "ファイル ネーム",
         Language::UZ => "Fayl nomi",
+        Language::SQ => "Emri i skedarit",
         Language::SV => "Filnamn",
         Language::VI => "Tên file",
         Language::ZH => "文件名",
@@ -574,6 +646,9 @@ pub fn file_name_translation(language: Language) -> &'static str {
         Language::ES => "Nombre del archivo",
         Language::NL => "Bestandsnaam",
         Language::EL => "Όνομα αρχείου",
+        Language::HU => "Fájlnév",
+        Language::SI => "ගොනුවේ නම",
+        // Language::AR => "اسم الملف",
         _ => "File name",
     }
 }
@@ -591,6 +666,7 @@ pub fn thumbnail_mode_translation(language: Language) -> &'static str {
         Language::RO => "Mod thumbnail",
         Language::JA => "サムネイル モード",
         Language::UZ => "Kichik rasm rejimi",
+        Language::SQ => "Shfaq në miniaturë",
         Language::SV => "Miniatyrläge",
         Language::VI => "Chế độ thu nhỏ",
         Language::ZH => "缩略图模式",
@@ -602,6 +678,9 @@ pub fn thumbnail_mode_translation(language: Language) -> &'static str {
         Language::ID => "Mode gambar kecil",
         Language::NL => "Miniatuur modus",
         Language::EL => "Λειτουργία μικρογραφιών",
+        Language::HU => "Miniatűr nézet",
+        Language::SI => "සිඟිති රූප ප්‍රකාරය",
+        // Language::AR => "الوضع المصغّر",
         _ => "Thumbnail mode",
     }
 }
@@ -619,6 +698,7 @@ pub fn thumbnail_mode_translation(language: Language) -> &'static str {
 //         Language::RO => "Vrei să înveți mai multe?",
 //         Language::JA => "もっと知りたいですか？",
 //         Language::UZ => "Ko'proq bilishni hohlaysizmi?",
+//         Language::SQ => "Doni të dini më shumë?",
 //         Language::SV => "Vill du veta mer?",
 //         Language::VI => "Bạn có muốn tìm hiểu thêm?",
 //         Language::ZH => "想知道更多吗？",
@@ -630,6 +710,8 @@ pub fn thumbnail_mode_translation(language: Language) -> &'static str {
 //         Language::ID => "Apakah kamu mau belajar lebih lanjut?",
 //         Language::ES => "¿Quieres aprender más?",
 //         Language::NL => "Wil je meer leren?",
+//         Language::HU => "Szeretnél többet megtudni?"
+//         Language::AR => "هل تريد معرفة المزيد؟",
 //         _ => "Do you want to learn more?",
 //     }
 // }

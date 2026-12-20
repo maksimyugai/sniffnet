@@ -7,14 +7,15 @@ pub fn new_version_available_translation(language: Language) -> &'static str {
         Language::IT => "Una versione più recente è disponibile!",
         Language::RU => "Новая версия доступна!",
         Language::EL => "Μια νεότερη έκδοση είναι διαθέσιμη!",
-        // Language::FA => "یک نسخه جدیدتر روی GitHub موجود است",
+        // Language::FA => "یک نسخه جدیدتر روی موجود است",
+        Language::SQ => "Ka dalë një version i ri!",
         Language::SV => "En nyare version finns tillgänglig!",
         Language::FI => "Uudempi versio saatavilla!",
         Language::DE => "Eine neue Version ist verfügbar!",
         Language::TR => "Daha yeni bir versiyon mevcut!",
         Language::ES => "Hay una nueva versión disponible!",
         Language::KO => "새로운 버전이 출시되었습니다!",
-        Language::ZH => "新版本已在 Github 发布!",
+        Language::ZH => "新版本已发布！",
         Language::ZH_TW => "有可用的新版本！",
         Language::UK => "Нова версія доступна!",
         Language::RO => "O versiune nouă este disponibilă!",
@@ -26,6 +27,9 @@ pub fn new_version_available_translation(language: Language) -> &'static str {
         Language::VI => "Phiên bản mới đã sẵn sàng!",
         Language::ID => "Versi baru tersedia!",
         Language::NL => "Een nieuwere versie is beschikbaar!",
+        Language::HU => "Elérhető egy újabb verzió!",
+        Language::SI => "නව අනුවාදයක් ඇත!",
+        // Language::AR => "يتوفر إصدار أحدث!",
     }
 }
 
@@ -39,6 +43,7 @@ pub fn inspect_translation(language: Language) -> &'static str {
         Language::PL => "Sprawdź",
         Language::DE => "Inspizieren",
         Language::RU => "Инспектировать",
+        Language::SQ => "Inspektoj",
         Language::SV => "Inspektera",
         Language::FI => "Tarkastele",
         Language::TR => "İncele",
@@ -55,6 +60,9 @@ pub fn inspect_translation(language: Language) -> &'static str {
         Language::ID => "Memeriksa",
         Language::NL => "Inspecteren",
         Language::EL => "Επιθεώρηση",
+        Language::HU => "Megvizsgálás",
+        Language::SI => "සෝදිසිය",
+        // Language::AR => "فحص",
     }
 }
 
@@ -64,6 +72,7 @@ pub fn connection_details_translation(language: Language) -> &'static str {
         Language::CS => "Podrobnosti spojení",
         Language::IT => "Dettagli della connessione",
         Language::RU => "Подробнее о соединении",
+        Language::SQ => "Detajet e lidhjes",
         Language::SV => "Anslutningsdetaljer",
         Language::FI => "Yhteyden tiedot",
         Language::DE => "Verbindungsdetails",
@@ -84,6 +93,9 @@ pub fn connection_details_translation(language: Language) -> &'static str {
         Language::ID => "Rincian koneksi",
         Language::NL => "Verbindingsdetails",
         Language::EL => "Λεπτομέρειες σύνδεσης",
+        Language::HU => "Kapcsolat részletei",
+        Language::SI => "සම්බන්‍ධතාවේ විස්තර",
+        // Language::AR => "تفاصيل الاتصال",
     }
 }
 
@@ -94,6 +106,7 @@ pub fn dropped_translation(language: Language) -> &'static str {
         Language::CS => "Zahozené",
         Language::IT => "Persi",
         Language::RU => "Потеряно",
+        Language::SQ => "Humbje",
         Language::SV => "Tappade",
         Language::FI => "Pudotetut",
         Language::DE | Language::NL => "Verloren",
@@ -112,6 +125,9 @@ pub fn dropped_translation(language: Language) -> &'static str {
         Language::VI => "Mất",
         Language::ID => "Dihapus",
         Language::EL => "Απορριμμένα",
+        Language::HU => "Elvesztett",
+        Language::SI => "හෙළුණු",
+        // Language::AR => "المفقودة",
     }
 }
 
@@ -121,6 +137,7 @@ pub fn data_representation_translation(language: Language) -> &'static str {
         Language::CS => "Prezentace dat",
         Language::IT => "Rappresentazione dei dati",
         Language::RU => "Показывать в виде", // there is selector below: "байтов" or "пакетов"
+        Language::SQ => "Pasqyrimi i të dhënave",
         Language::SV => "Datarepresentation",
         Language::FI => "Tietojen esitys",
         Language::DE => "Daten Darstellung",
@@ -141,6 +158,9 @@ pub fn data_representation_translation(language: Language) -> &'static str {
         Language::ID => "Penyajian ulang data",
         Language::NL => "Gegevensweergave",
         Language::EL => "Αναπαράσταση δεδομένων",
+        Language::HU => "Adat reprezentació",
+        Language::SI => "දත්ත නිරූපණය",
+        // Language::AR => "تمثيل البيانات",
     }
 }
 
@@ -150,6 +170,7 @@ pub fn host_translation(language: Language) -> &'static str {
         Language::CS => "Síťová adresa",
         Language::IT => "Host di rete",
         Language::RU => "Сетевой хост",
+        Language::SQ => "Hosti i rrjetit",
         Language::SV => "Nätverksvärd",
         Language::FI => "Verkkoisäntä",
         Language::DE => "Netzwerk-Host",
@@ -170,6 +191,9 @@ pub fn host_translation(language: Language) -> &'static str {
         Language::ID => "Jaringan asal",
         Language::NL => "Netwerk host",
         Language::EL => "Κόμβος δικτύου",
+        Language::HU => "Hálózati gazda",
+        Language::SI => "ජාල සත්කාරකය",
+        // Language::AR => "مضيف الشبكة",
     }
 }
 
@@ -179,6 +203,7 @@ pub fn only_top_30_items_translation(language: Language) -> &'static str {
         Language::CS => "Zde je zobrazeno pouze prvních 30 položek",
         Language::IT => "Solo i 30 maggiori elementi sono mostrati qui",
         Language::RU => "Показываются только первые 30 элементов",
+        Language::SQ => "Këtu tregohen vetëm 30 elementet e para",
         Language::SV => "Endast de 30 främsta föremål visas här",
         Language::FI => "Vain 30 parasta kohteita näytetään tässä",
         Language::DE => "Nur die obersten 30 Elemente werden hier angezeigt",
@@ -190,7 +215,7 @@ pub fn only_top_30_items_translation(language: Language) -> &'static str {
         Language::ZH_TW => "此處僅顯示前 30 個項目",
         Language::UK => "Тут відображаються лише перші 30 елементів",
         Language::RO => "Doar primele 30 de articole sunt afișate aici",
-        Language::PL => "Tylko 30 pierwszych rzeczy jest wyświetlanych",
+        Language::PL => "Wyświetlanych jest tylko pierwszych 30 elementów",
         Language::FR => "Seuls les 30 premiers articles sont affichés ici",
         Language::JA => "上位 30 件のアイテムのみが表示されます",
         Language::UZ => "Bu erda faqat dastlabki 30 ta buyumlar ko'rsatiladi",
@@ -199,6 +224,9 @@ pub fn only_top_30_items_translation(language: Language) -> &'static str {
         Language::ID => "Hanya 30 teratas yang ditampilkan disini",
         Language::NL => "Alleen de bovenste 30 items worden hier weergegeven",
         Language::EL => "Εμφανίζονται μόνο τα κορυφαία 30 στοιχεία",
+        Language::HU => "Itt csak az első 30 elem van megjelenítve",
+        Language::SI => "මෙහි ප්‍රචලිත අථක 30 පමණක් පෙන්වයි",
+        // Language::AR => "يتم عرض أول 30 عنصرًا فقط هنا",
     }
 }
 
@@ -208,6 +236,7 @@ pub fn only_top_30_items_translation(language: Language) -> &'static str {
 //         Language::CS => "Seřazeno podle",
 //         Language::IT => "Ordina per",
 //         Language::RU => "Сортировка",
+//         Language::SQ => "Rendit sipas",
 //         Language::SV => "Sortera efter",
 //         Language::FI => "Järjestä",
 //         Language::DE => "Sortieren nach",
@@ -225,16 +254,19 @@ pub fn only_top_30_items_translation(language: Language) -> &'static str {
 //         Language::UZ => "Saralash turi",
 //         Language::ID => "Urut berdasarkan",
 //         Language::NL => "Sorteren op",
+//         Language::HU => "Rendezés a következő szerint:",
+//         Language::AR => "ترتيب حسب",
 //         _ => "Sort by",
 //     }
 // }
 
-pub fn local_translation(language: Language) -> &'static str {
+pub fn local_network_translation(language: Language) -> &'static str {
     match language {
         Language::EN => "Local network",
         Language::CS => "Místní síť",
         Language::IT => "Rete locale",
         Language::RU => "Локальная сеть",
+        Language::SQ => "Rrjeti lokal",
         Language::SV => "Lokalt nätverk",
         Language::FI => "Paikallinen verkko",
         Language::DE => "Lokales Netzwerk",
@@ -255,15 +287,19 @@ pub fn local_translation(language: Language) -> &'static str {
         Language::ID => "Jaringan lokal",
         Language::NL => "Lokaal netwerk",
         Language::EL => "Τοπικό δίκτυο",
+        Language::HU => "Helyi hálózat",
+        Language::SI => "ස්ථානීය ජාලය",
+        // Language::AR => "الشبكة المحلية",
     }
 }
 
-pub fn unknown_translation(language: Language) -> &'static str {
+pub fn unknown_location_translation(language: Language) -> &'static str {
     match language {
         Language::EN => "Unknown location",
         Language::CS => "Neznámá lokalita",
         Language::IT => "Localizzazione sconosciuta",
         Language::RU => "Неизвестный регион",
+        Language::SQ => "Lokacion i panjohur",
         Language::SV => "Okänd plats",
         Language::FI => "Tuntematon sijanti",
         Language::DE => "Unbekannter Ort",
@@ -284,6 +320,9 @@ pub fn unknown_translation(language: Language) -> &'static str {
         Language::ID => "Lokasi tidak diketahui",
         Language::NL => "Onbekende locatie",
         Language::EL => "Άγνωστη τοποθεσία",
+        Language::HU => "Ismeretlen hely",
+        Language::SI => "නොදන්නා ස්ථානයකි",
+        // Language::AR => "موقع غير معروف",
     }
 }
 
@@ -293,6 +332,7 @@ pub fn your_network_adapter_translation(language: Language) -> &'static str {
         Language::CS => "Síťový adaptér",
         Language::IT => "La tua scheda di rete",
         Language::RU => "Ваш сетевой адаптер",
+        Language::SQ => "Adaptori i rrjetit tuaj",
         Language::SV => "Din nätverksadapter",
         Language::FI => "Sinun verkkosovitin",
         Language::DE => "Dein Netzwerk-Adapter",
@@ -313,6 +353,9 @@ pub fn your_network_adapter_translation(language: Language) -> &'static str {
         Language::ID => "Adaptor jaringan kamu",
         Language::NL => "Uw netwerkadapter",
         Language::EL => "Ο προσαρμογέας δικτύου σας",
+        Language::HU => "A hálózati adaptered",
+        Language::SI => "ඔබගේ ජාල අනුහුරුව",
+        // Language::AR => "محوّل الشبكة الخاص بك",
     }
 }
 
@@ -322,6 +365,7 @@ pub fn socket_address_translation(language: Language) -> &'static str {
         Language::CS => "Adresa soketu",
         Language::IT => "Indirizzo del socket",
         Language::RU => "Адрес сокета",
+        Language::SQ => "Socket-adresa",
         Language::SV => "Socketadress",
         Language::FI => "Socket osoite",
         Language::DE => "Socket Adresse",
@@ -342,6 +386,9 @@ pub fn socket_address_translation(language: Language) -> &'static str {
         Language::ID => "Alamat sambungan",
         Language::NL => "Socket adres",
         Language::EL => "Διεύθυνση υποδοχής",
+        Language::HU => "Socket cím",
+        Language::SI => "කෙවෙනියේ ලිපිනය",
+        // Language::AR => "عنوان المقبس",
     }
 }
 
@@ -351,6 +398,7 @@ pub fn mac_address_translation(language: Language) -> &'static str {
         Language::CS => "MAC adresa",
         Language::IT => "Indirizzo MAC",
         Language::RU => "MAC адрес",
+        Language::SQ => "MAC-adresa",
         Language::SV => "MAC-adress",
         Language::FI => "MAC-osoite",
         Language::DE => "MAC Adresse",
@@ -371,6 +419,9 @@ pub fn mac_address_translation(language: Language) -> &'static str {
         Language::ID => "Alamat MAC",
         Language::NL => "MAC-adres",
         Language::EL => "Διεύθυνση MAC",
+        Language::HU => "MAC-cím",
+        Language::SI => "MAC ලිපිනය",
+        // Language::AR => "عنوان MAC",
     }
 }
 
@@ -380,6 +431,7 @@ pub fn source_translation(language: Language) -> &'static str {
         Language::CS => "Zdroj",
         Language::IT => "Sorgente",
         Language::RU => "Источник",
+        Language::SQ => "Burimi",
         Language::SV => "Källa",
         Language::FI => "Lähde",
         Language::DE => "Quelle",
@@ -399,6 +451,9 @@ pub fn source_translation(language: Language) -> &'static str {
         Language::ID => "Asal",
         Language::NL => "Bron",
         Language::EL => "Πηγή",
+        Language::HU => "Forrás",
+        Language::SI => "මූලාශ්‍රය",
+        // Language::AR => "المصدر",
     }
 }
 
@@ -410,6 +465,7 @@ pub fn destination_translation(language: Language) -> &'static str {
         Language::RU => "Получатель",
         Language::FI => "Määränpää",
         Language::DE => "Ziel",
+        Language::SQ => "Destinacioni",
         Language::TR => "Hedef",
         // Language::FA => "مقصد",
         Language::ES | Language::PT => "Destino",
@@ -418,13 +474,16 @@ pub fn destination_translation(language: Language) -> &'static str {
         Language::ZH_TW => "目的地",
         Language::UK => "Призначення",
         Language::RO => "Destinație",
-        Language::PL => "Miejsce docelowe",
+        Language::PL => "Cel",
         Language::JA => "送信先",
         Language::UZ => "Qabul qiluvchi",
         Language::VI => "Đích",
         Language::ID => "Tujuan",
         Language::NL => "Bestemming",
         Language::EL => "Προορισμός",
+        Language::HU => "Cél",
+        Language::SI => "ගමනාන්තය",
+        // Language::AR => "الوجهة",
     }
 }
 
@@ -434,6 +493,7 @@ pub fn fqdn_translation(language: Language) -> &'static str {
         Language::CS => "Plně kvalifikované doménové jméno",
         Language::IT => "Nome di dominio completo",
         Language::RU => "Полное доменное имя",
+        Language::SQ => "Emri i domenit të kompletuar",
         Language::SV => "Fullständigt domännamn",
         Language::FI => "Täysin määritelty verkkotunnus",
         Language::DE => "Vollständig qualifizierter Domain Name",
@@ -452,6 +512,9 @@ pub fn fqdn_translation(language: Language) -> &'static str {
         Language::ID => "Nama domain yang memenuhi syarat",
         Language::NL => "Volledig gekwalificeerde domeinnaam",
         Language::EL => "Πλήρως προσδιορισμένο όνομα τομέα",
+        Language::HU => "Teljesen minősített tartománynév",
+        Language::SI => "පූර්ණ අනුසීමිත වසම් නාමය",
+        // Language::AR => "اسم النطاق الكامل",
     }
 }
 
@@ -461,6 +524,7 @@ pub fn fqdn_translation(language: Language) -> &'static str {
 //         Language::CS => "Jméno autonomního systému",
 //         Language::IT => "Nome del sistema autonomo",
 //         Language::RU => "Имя автономной системы",
+//         Language::SQ => "Emri i sistemit autonom",
 //         Language::SV => "Administrativ enhet",
 //         Language::FI => "Autonomisen järjestelmän nimi",
 //         Language::DE => "Name des autonomen Systems",
@@ -481,6 +545,8 @@ pub fn fqdn_translation(language: Language) -> &'static str {
 //         Language::ID => "Nama System Otomatis",
 //         Language::NL => "Naam van het autonome systeem",
 //         Language::EL => "Όνομα αυτόνομου συστήματος",
+//         Language::HU => "Autonóm rendszer név",
+//         Language::AR => "اسم النظام المستقل",
 //     }
 // }
 
@@ -490,6 +556,7 @@ pub fn transmitted_data_translation(language: Language) -> &'static str {
         Language::CS => "Přenesená data",
         Language::IT => "Dati trasmessi",
         Language::RU => "Передано данных",
+        Language::SQ => "Janë transmetuar",
         Language::SV => "Överförd data",
         Language::FI => "Lähetetty data",
         Language::DE => "Übermittelte Daten",
@@ -510,6 +577,9 @@ pub fn transmitted_data_translation(language: Language) -> &'static str {
         Language::ID => "Data terkirim",
         Language::NL => "Verzonden gegevens",
         Language::EL => "Μεταδιδόμενα δεδομένα",
+        Language::HU => "Átvitt adat",
+        Language::SI => "සම්ප්‍රේෂිත දත්ත",
+        // Language::AR => "البيانات المنقولة",
     }
 }
 
@@ -519,6 +589,7 @@ pub fn country_translation(language: Language) -> &'static str {
         Language::CS => "Země",
         Language::IT => "Paese",
         Language::RU => "Страна",
+        Language::SQ => "Shteti",
         Language::SV | Language::DE | Language::NL => "Land",
         Language::FI => "Maa",
         Language::TR => "Ülke",
@@ -536,6 +607,9 @@ pub fn country_translation(language: Language) -> &'static str {
         Language::VI => "Quốc gia",
         Language::ID => "Negara",
         Language::EL => "Χώρα",
+        Language::HU => "Ország",
+        Language::SI => "රට",
+        // Language::AR => "الدولة",
     }
 }
 
@@ -546,6 +620,7 @@ pub fn domain_translation(language: Language) -> &'static str {
         Language::CS => "Doménové",
         Language::IT | Language::ES => "Dominio",
         Language::RU => "Доменное",
+        Language::SQ => "Domeni",
         Language::SV => "Domännamn",
         Language::FI => "Verkkotunnus",
         Language::TR => "Alan",
@@ -555,7 +630,7 @@ pub fn domain_translation(language: Language) -> &'static str {
         Language::ZH_TW => "網域名稱",
         Language::UK => "Доменне",
         Language::RO => "Domeniu",
-        Language::PL => "Domeny",
+        Language::PL => "Domena",
         Language::FR => "Domaine",
         Language::JA => "ドメイン名",
         Language::UZ => "Domen",
@@ -563,6 +638,9 @@ pub fn domain_translation(language: Language) -> &'static str {
         Language::VI => "Miền",
         Language::NL => "Domeinnaam",
         Language::EL => "Τομέας",
+        Language::HU => "Tartománynév",
+        Language::SI => "වසම",
+        // Language::AR => "النطاق",
     }
 }
 
@@ -572,6 +650,7 @@ pub fn only_show_favorites_translation(language: Language) -> &'static str {
         Language::CS => "Zobrazit pouze oblíbené",
         Language::IT => "Mostra solo i preferiti",
         Language::RU => "Показывать только избранные",
+        Language::SQ => "Tregoj vetëm të preferuarit",
         Language::SV => "Visa endast favoriter",
         Language::FI => "Näytä vain suosikit",
         Language::DE => "Zeige nur Favoriten",
@@ -592,6 +671,9 @@ pub fn only_show_favorites_translation(language: Language) -> &'static str {
         Language::ID => "Hanya tunjukkan favorit",
         Language::NL => "Toon alleen favorieten",
         Language::EL => "Εμφάνιση μόνο αγαπημένων",
+        Language::HU => "Csak kedvencek mutatása",
+        Language::SI => "ප්‍රියතමයන් පමණක් පෙන්වන්න",
+        // Language::AR => "عرض المفضلة فقط",
     }
 }
 
@@ -601,6 +683,7 @@ pub fn only_show_favorites_translation(language: Language) -> &'static str {
 //         Language::CS => "Vyhledávací filtry",
 //         Language::IT => "Filtri di ricerca",
 //         Language::RU => "Фильтры для поиска",
+//         Language::SQ => "Filtrat e kërkimit",
 //         Language::SV => "Sökfilter",
 //         Language::FI => "Hakusuodattimet",
 //         Language::DE => "Filter suchen",
@@ -619,6 +702,8 @@ pub fn only_show_favorites_translation(language: Language) -> &'static str {
 //         Language::PT => "Filtros de busca",
 //         Language::ID => "Filter Pencarian",
 //         Language::NL => "Zoekfilters",
+//         Language::HU => "Keresési szűrők",
+//         Language::AR => "مرشحات البحث",
 //         _ => "Search filters",
 //     }
 // }
@@ -629,6 +714,7 @@ pub fn no_search_results_translation(language: Language) -> &'static str {
         Language::CS => "Podle zadaných vyhledávacích filtrů není k dispozici žádný výsledek",
         Language::IT => "Nessun risultato disponibile secondo i filtri di ricerca specificati",
         Language::RU => "Ничего не найдено после применения выбранных фильтров",
+        Language::SQ => "Nuk rezulton asgjë sipas filtrave të përcaktuar",
         Language::SV => "Inga resultat tillgängliga utifrån de angivna sökfilterna",
         Language::FI => "Ei tuloksia saatavilla määritellyille hakusuodattimille",
         Language::DE => "Keine Resultate für die gewählten Filter verfügbar",
@@ -651,6 +737,9 @@ pub fn no_search_results_translation(language: Language) -> &'static str {
         Language::EL => {
             "Δεν υπάρχουν διαθέσιμα αποτελέσματα σύμφωνα με τα καθορισμένα φίλτρα αναζήτησης"
         }
+        Language::HU => "Nincs a megadott keresési szűrőknek megfelelő találat",
+        Language::SI => "නිරූපිත සෙවුම් පෙරහන් වලට ප්‍රතිඵල නොතිබේ",
+        // Language::AR => "لا توجد نتائج متاحة وفقًا لمرشحات البحث المحددة",
     }
 }
 
@@ -665,6 +754,7 @@ pub fn showing_results_translation(
         Language::CS => format!("Zobrazení {start}-{end} z celkových {total} výsledků"),
         Language::IT => format!("Sono mostrati {start}-{end} di {total} risultati totali"),
         Language::RU => format!("Показываются {start}-{end} из {total} общего числа результатов"),
+        Language::SQ => format!("Shfaqen {start}-{end} nga {total} rezultate gjithsej"),
         Language::SV => format!("Visar {start}-{end} av {total} totala resultat"),
         Language::FI => format!("Näytetään {start}-{end} tulosta, kaikista tuloksista {total}"),
         Language::DE => format!("{start}-{end} von insgesamt {total} Resultaten werden angezeigt"),
@@ -687,6 +777,9 @@ pub fn showing_results_translation(
             format!("{start}-{end} van de {total} totale resultaten worden weergegeven")
         }
         Language::EL => format!("Εμφάνιση {start}-{end} από {total} συνολικά αποτελέσματα"),
+        Language::HU => format!("{start}-{end}. találatok megjelenítve, összesen {total}"),
+        Language::SI => format!("මුළු ප්‍රතිඵල {total} න් {start}-{end} ක් පෙන්වයි"),
+        // Language::AR => format!("عرض النتائج {start}-{end} من أصل {total}"),
     }
 }
 
@@ -696,6 +789,7 @@ pub fn color_gradients_translation(language: Language) -> &'static str {
         Language::CS => "Použít barevné přechody",
         Language::IT => "Applica sfumature di colore",
         Language::RU => "Применить цветовой градиент", // recheck
+        Language::SQ => "Sfumoj ngjyrat",
         Language::SV => "Applicera färggradient",
         Language::FI => "Käytä värigradientteja",
         Language::DE => "Farb-Gradienten anwenden",
@@ -707,7 +801,7 @@ pub fn color_gradients_translation(language: Language) -> &'static str {
         Language::ZH_TW => "套用色彩漸層",
         Language::UK => "Застосувати кольорові градієнти",
         Language::RO => "Aplicați gradient de culoare",
-        Language::PL => "Zastosuj gradient kolorów",
+        Language::PL => "Zastosuj gradienty kolorów",
         Language::FR => "Appliquer des gradients de couleur",
         Language::JA => "グラデーションを適用する",
         Language::UZ => "Rang gradientlarini qo'llang",
@@ -716,5 +810,8 @@ pub fn color_gradients_translation(language: Language) -> &'static str {
         Language::ID => "Aplikasikan gradasi warna",
         Language::NL => "Kleurverlopen toepassen",
         Language::EL => "Εφαρμογή χρωματικών διαβαθμίσεων",
+        Language::HU => "Színátmenet alkalmazása",
+        Language::SI => "වර්ණ අනුක්‍රමණ යොදන්න",
+        // Language::AR => "تطبيق تدرجات الألوان",
     }
 }
